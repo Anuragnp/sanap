@@ -1,0 +1,462 @@
+.app-container {
+  width: 100%;
+}
+
+/* Base Styles */
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Sticky Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 5%;
+  background: rgba(3, 4, 3, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%; /* Usually centers a face in a cropped portrait */
+  border: 2px solid var(--accent-gold);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.btn-telegram {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border-radius: 40px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.btn-telegram:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+/* Canvas Hero Section */
+.section-canvas-hero {
+  position: relative;
+  height: 100vh; 
+  width: 100%;
+}
+
+.canvas-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover; /* Cover the entire viewport */
+  opacity: 0.8; /* Slight dim for text readability */
+}
+
+/* Loading Screen */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #050605;
+  z-index: 50;
+  color: #fff;
+}
+
+.loading-text {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.loading-bar {
+  width: 200px;
+  height: 2px;
+  background: #222;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.loading-fill {
+  height: 100%;
+  background: var(--accent-gold);
+  transition: width 0.1s ease-out;
+}
+
+/* Hero Text Overlays */
+.hero-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fixed-bottom {
+  position: absolute;
+  bottom: 40px;
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #666666 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-feature {
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  padding: 0 5%;
+}
+
+.hero-feature h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.hero-feature p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Details Section */
+.section-details {
+  min-height: 200vh;
+  padding: 10rem 5%;
+  position: relative;
+  background: var(--bg-color);
+}
+
+.detail-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 4rem;
+}
+
+.detail-block.row {
+  flex-direction: row;
+  text-align: left;
+}
+
+.detail-block.row.reverse {
+  flex-direction: row-reverse;
+}
+
+.photo-container {
+  flex: 1;
+  width: 100%;
+}
+
+.detail-photo {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.05);
+  display: block;
+}
+
+.photo-container.full-width .detail-photo {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.detail-text {
+  flex: 1;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.detail-text.highlight {
+  color: var(--accent-gold);
+}
+
+@media (max-width: 900px) {
+  .detail-block.row, .detail-block.row.reverse {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Specs & Effects Section */
+.section-specs {
+  padding: 10rem 5%;
+  background: #050605;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.spec-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.spec-title {
+  font-size: 1.5rem;
+  color: #fff;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.spec-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.spec-value {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+/* Effects Grid */
+.effects-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.effect-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.25rem;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+/* Purchase Section */
+.section-pricing {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 5%;
+  background: linear-gradient(180deg, #050605 0%, #0a0d0a 100%);
+}
+
+.pricing-container {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.price-range {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.rating-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.stars {
+  color: var(--accent-gold);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+.reviews {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.purchase-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  padding: 3rem 2rem;
+  border-radius: 20px;
+}
+
+.quantity-select {
+  width: 100%;
+  padding: 1.25rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.quantity-select:focus {
+  border-color: var(--accent-gold);
+}
+
+.btn-purchase {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-purchase:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.footer {
+  padding: 3rem 5%;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.propagator {
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.propagator strong {
+  color: var(--accent-gold);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.social-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.social-link.instagram:hover {
+  color: #E1306C;
+}
+
+.social-link.whatsapp:hover {
+  color: #25D366;
+}
